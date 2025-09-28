@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IngeniousPlex Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+    <!-- sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-inner">
+                <a href="/index.html"><img src="assets/images/logo.png" alt=""></a>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="/index.html" class="menu-item active">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                    <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                    <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                    <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/campaigns.html" class="menu-item">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 4h16v2H4zm0 4h16v2H4zm0 4h16v2H4zm0 4h16v2H4z" fill="currentColor"/>
+                </svg>
+                <span>Campaigns</span>
+            </a>
+
+            <a href="/create-campaigns.html" class="menu-item">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="14" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M3 17h18v4H3z" fill="currentColor"/>
+                </svg>
+                <span>Creatives</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M3 9h18M9 3v18" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <rect x="7" y="7" width="10" height="10" fill="currentColor"/>
+                </svg>
+                <span>Accounting</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="account-balance">Account Balance: $670.89</div>
+            <div class="user-profile">
+                <img src="assets/images/user.jpg" alt="Profile" class="profile-pic">
+                <div class="user-info">
+                    <div class="user-name">Neha Dubey</div>
+                    <div class="user-email">neha.dubey@vartoz.com</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h1>Dashboard</h1>
+            <div class="date-filter">
+                <select class="month-selector">
+                    <option>This Month</option>
+                    <option>Last Month</option>
+                    <option>Last 3 Months</option>
+                    <option>Last 6 Months</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Impressions</span>
+                    <svg class="stat-chart" width="60" height="30" viewBox="0 0 60 30">
+                        <path d="M0,25 L10,20 L20,22 L30,15 L40,18 L50,10 L60,12"
+                              stroke="#10b981" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+                <div class="stat-value">3,232</div>
+                <div class="stat-change positive">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M6 3l4 4h-3v3h-2v-3h-3z"/>
+                    </svg>
+                    1.8% from yesterday
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Click</span>
+                    <svg class="stat-chart" width="60" height="30" viewBox="0 0 60 30">
+                        <path d="M0,25 L10,22 L20,20 L30,18 L40,15 L50,12 L60,10"
+                              stroke="#10b981" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+                <div class="stat-value">847</div>
+                <div class="stat-change negative">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M6 9l4-4h-3v-3h-2v3h-3z"/>
+                    </svg>
+                    0.34% from yesterday
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Campaigns</span>
+                </div>
+                <div class="stat-value">32</div>
+                <div class="stat-subtitle">2 Active Campaigns</div>
+            </div>
+
+            <div class="stat-card highlight">
+                <div class="stat-header">
+                    <span class="stat-title white">Amount Spent Today</span>
+                </div>
+                <div class="stat-value white">$ 20.42</div>
+                <div class="stat-change white">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M6 3l4 4h-3v3h-2v-3h-3z"/>
+                    </svg>
+                    3.2% from yesterday
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-container">
+            <div class="chart-card impressions-chart">
+                <div class="chart-header">
+                    <h3>Impressions vs Clicks</h3>
+                    <span class="growth-rate">Growth Rate: 3.5%</span>
+                </div>
+                <div id="barChart"></div>
+            </div>
+
+            <div class="chart-card account-summary">
+                <h3>Account Summary</h3>
+                <div class="gauge-container">
+                    <div id="gaugeChart"></div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: #56CCF2;"></span>
+                        <span>Budget left</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: #F2994A;"></span>
+                        <span>Monthly Spend</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: #6FCF97;"></span>
+                        <span>Minimum Balance</span>
+                    </div>
+                </div>
+                <div class="account-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Current Month Spend</span>
+                        <span class="stat-amount">$ 302.95</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Average Daily Spend</span>
+                        <span class="stat-amount">$ 18.50</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Account Balance</span>
+                        <span class="stat-amount">$ 670.89</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campaigns Table Section -->
+        <div class="table-container">
+            <div class="table-card">
+                <h3 class="table-title">Active Campaigns</h3>
+                <div class="table-wrapper">
+                    <table class="campaigns-table">
+                        <thead>
+                            <tr>
+                                <th class="header-name">Campaign</th>
+                                <th class="header-status">Status</th>
+                                <th class="header-market">Market</th>
+                                <th class="header-clicks">Clicks</th>
+                                <th class="header-bid">Base bid</th>
+                                <th class="header-action"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="campaign-name">Tech trends</td>
+                                <td class="campaign-status">
+                                    <span class="status-badge delivering">Delivering</span>
+                                </td>
+                                <td class="campaign-market">
+                                    <img src="https://flagcdn.com/w40/gb.png" alt="UK" class="flag-icon" title="United Kingdom">
+                                </td>
+                                <td class="campaign-clicks">117.240</td>
+                                <td class="campaign-bid">$3.70</td>
+                                <td class="campaign-action">
+                                    <button class="action-btn">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="campaign-name">Home & lifestyle</td>
+                                <td class="campaign-status">
+                                    <span class="status-badge delivering">Delivering</span>
+                                </td>
+                                <td class="campaign-market">
+                                    <img src="https://flagcdn.com/w40/de.png" alt="Germany" class="flag-icon" title="Germany">
+                                </td>
+                                <td class="campaign-clicks">89.358</td>
+                                <td class="campaign-bid">$1.56</td>
+                                <td class="campaign-action">
+                                    <button class="action-btn">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="campaign-name">Fashion forwards</td>
+                                <td class="campaign-status">
+                                    <span class="status-badge delivering">Delivering</span>
+                                </td>
+                                <td class="campaign-market">
+                                    <img src="https://flagcdn.com/w40/es.png" alt="Spain" class="flag-icon" title="Spain">
+                                </td>
+                                <td class="campaign-clicks">103.502</td>
+                                <td class="campaign-bid">$1.43</td>
+                                <td class="campaign-action">
+                                    <button class="action-btn">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="campaign-name">Beauty & welness</td>
+                                <td class="campaign-status">
+                                    <span class="status-badge delivering">Delivering</span>
+                                </td>
+                                <td class="campaign-market">
+                                    <img src="https://flagcdn.com/w40/fr.png" alt="France" class="flag-icon" title="France">
+                                </td>
+                                <td class="campaign-clicks">95.242</td>
+                                <td class="campaign-bid">$2.65</td>
+                                <td class="campaign-action">
+                                    <button class="action-btn">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>

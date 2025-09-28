@@ -1,0 +1,488 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>campaigns</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+    <!-- sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-inner">
+                <a href="/index.html"><img src="assets/images/logo.png" alt=""></a>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="/index.html" class="menu-item">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                    <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                    <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                    <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/campaigns.html" class="menu-item active">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 4h16v2H4zm0 4h16v2H4zm0 4h16v2H4zm0 4h16v2H4z" fill="currentColor" />
+                </svg>
+                <span>Campaigns</span>
+            </a>
+
+            <a href="/create-campaigns.html" class="menu-item">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="14" stroke="currentColor" stroke-width="2" fill="none" />
+                    <path d="M3 17h18v4H3z" fill="currentColor" />
+                </svg>
+                <span>Creatives</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" />
+                    <path d="M3 9h18M9 3v18" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" />
+                    <rect x="7" y="7" width="10" height="10" fill="currentColor" />
+                </svg>
+                <span>Accounting</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="account-balance">Account Balance: $670.89</div>
+            <div class="user-profile">
+                <img src="assets/images/user.jpg" alt="Profile" class="profile-pic">
+                <div class="user-info">
+                    <div class="user-name">Neha Dubey</div>
+                    <div class="user-email">neha.dubey@vartoz.com</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- main -->
+    <div class="main-content">
+        <div class="campaigns-header">
+            <h1>Campaigns</h1>
+            <a href="/create-campaigns.html"><button class="btn btn-primary">Create Campaign</button></a>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-container">
+            <div class="filter-group">
+                <label class="filter-label">Date:</label>
+                <div class="filter-item">
+                    <span class="filter-tag">
+                        01/02/2025 - 01/05/2025
+                        <button class="remove-filter">×</button>
+                    </span>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">Status:</label>
+                <div class="filter-item">
+                    <span class="filter-tag status-filter">
+                        Running
+                        <button class="remove-filter">×</button>
+                    </span>
+                    <button class="filter-dropdown">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <input type="text" placeholder="Search" class="search-input">
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Campaigns Table -->
+        <div class="campaigns-table-container">
+            <div class="table-wrapper">
+                <table class="campaigns-data-table">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Campaign Name</th>
+                            <th>Status</th>
+                            <th>Start Date</th>
+                            <th>Creatives</th>
+                            <th>Media Channel</th>
+                            <th>CPM</th>
+                            <th>CPC</th>
+                            <th>Budget</th>
+                            <th>Remaining</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="campaign-id">001</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge running">Running</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Banner</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">002</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge paused">Paused</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Video</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">003</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge running">Running</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Native</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">004</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge stopped">Stopped</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Banner</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">005</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge expired">Expired</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Banner</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">006</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge expired">Expired</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Native</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">008</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge expired">Expired</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Native</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">009</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge running">Running</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Banner</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">010</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge paused">Paused</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Video</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">011</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge paused">Paused</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Video</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">012</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge running">Running</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Native</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">013</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge expired">Expired</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Native</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="campaign-id">014</td>
+                            <td class="campaign-name">Honda Active Bike Matlab</td>
+                            <td><span class="status-badge expired">Expired</span></td>
+                            <td class="start-date">23 Mar, 2025</td>
+                            <td class="creatives-count">3</td>
+                            <td class="media-channel">Native</td>
+                            <td class="cpm">$15</td>
+                            <td class="cpc">$0.13</td>
+                            <td class="budget">$3000</td>
+                            <td class="remaining">$670</td>
+                            <td class="actions">
+                                <button class="action-edit">
+                                    <img width="18px" src="assets/images/pen (1).png" alt="">
+                                </button>
+                                <button class="action-delete">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
